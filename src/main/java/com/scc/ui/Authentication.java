@@ -42,7 +42,6 @@ public class Authentication {
         System.out.print("Enter password: ");
         String password = scanner.nextLine();
 
-        // Added option [5] for School Faculty Staff
         System.out.println("Select identity: [1] Nurse [2] Clinic Staff [3] Registrar [4] Student [5] School Faculty Staff");
         System.out.print("Choose identity: ");
         String value = scanner.nextLine().trim();
@@ -82,7 +81,7 @@ public class Authentication {
         if ("ADMIN".equalsIgnoreCase(loggedInUser.identity())) {
             new AccountManageMenu(userDao, scanner).display(loggedInUser);
         } else {
-            System.out.println("Login successful, but a menu for this identity has not been added yet.");
+            new ClinicUserMenu(scanner).display(loggedInUser);
         }
     }
 }

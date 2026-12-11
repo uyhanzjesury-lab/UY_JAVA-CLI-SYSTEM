@@ -16,14 +16,28 @@ public class DatabaseInitializer {
                 )
                 """;
 
-        // Updated with datetime('now', 'localtime') to reflect local time automatically
+        String appointmentsSql = """
+                CREATE TABLE IF NOT EXISTS appointments (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    patient_name TEXT NOT NULL,
+                    treatment_type TEXT NOT NULL,
+                    symptoms TEXT NOT NULL,
+                    appointment_date TEXT NOT NULL,
+                    appointment_time TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'PENDING',
+                    treatment_notes TEXT DEFAULT 'None',
+                    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                )
+                """;
+
         String logsSql = """
                 CREATE TABLE IF NOT EXISTS activity_logs (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     user_id INTEGER,
                     action_type TEXT NOT NULL,
                     description TEXT NOT NULL,
-                    timestamp DATETIME DEFAULT (datetime('now', 'localtime')),
+                    timestamp TEXT NOT NULL,
                     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
                 )
                 """;
@@ -31,6 +45,7 @@ public class DatabaseInitializer {
         try (Connection conn = ClinicdatabaseConnection.getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.execute(usersSql);
+            stmt.execute(appointmentsSql);
             stmt.execute(logsSql);
             System.out.println("-> Database tables verified.");
         } catch (SQLException e) {

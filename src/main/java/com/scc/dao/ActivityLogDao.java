@@ -29,7 +29,7 @@ public class ActivityLogDao {
 
     public List<ActivityLog> getAllLogs() {
         List<ActivityLog> logs = new ArrayList<>();
-        String sql = "SELECT id, user_id, action_type, description, timestamp FROM activity_logs ORDER BY timestamp DESC";
+        String sql = "SELECT id, user_id, action_type, description, timestamp FROM activity_logs ORDER BY id DESC";
         try (Connection conn = ClinicdatabaseConnection.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
@@ -50,7 +50,7 @@ public class ActivityLogDao {
 
     public List<ActivityLog> getLogsByUserId(int userId) {
         List<ActivityLog> logs = new ArrayList<>();
-        String sql = "SELECT id, user_id, action_type, description, timestamp FROM activity_logs WHERE user_id = ? ORDER BY timestamp DESC";
+        String sql = "SELECT id, user_id, action_type, description, timestamp FROM activity_logs WHERE user_id = ? ORDER BY id DESC";
         try (Connection conn = ClinicdatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, userId);
@@ -71,7 +71,6 @@ public class ActivityLogDao {
         return logs;
     }
 
-    // New method to clear all audit logs from the database
     public boolean clearAllLogs() {
         String sql = "DELETE FROM activity_logs";
         try (Connection conn = ClinicdatabaseConnection.getConnection();

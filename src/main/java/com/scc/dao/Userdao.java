@@ -85,7 +85,7 @@ public class Userdao {
                 String status = rs.getString("status");
                 if (!"APPROVED".equalsIgnoreCase(status) && !"ACTIVE".equalsIgnoreCase(status)) {
                     if ("PENDING".equalsIgnoreCase(status)) {
-                        System.out.println("Your account is pending admin approval.");
+                        System.out.println("Your account is pending waiting for admins approval.");
                     } else {
                         System.out.println("Your account is not active. Please contact the administrator.");
                     }

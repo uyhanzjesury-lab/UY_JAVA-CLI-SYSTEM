@@ -1,6 +1,7 @@
 package com.scc.ui;
 
 import com.scc.dao.ActivityLogDao;
+import com.scc.dao.AppointmentDao;
 import com.scc.dao.Userdao;
 import com.scc.model.ActivityLog;
 import com.scc.model.user;
@@ -11,11 +12,13 @@ import java.util.Scanner;
 public class AccountManageMenu {
     private final Userdao userdao;
     private final ActivityLogDao logDao;
+    private final AppointmentDao appointmentDao;
     private final Scanner scanner;
 
     public AccountManageMenu(Userdao userdao, Scanner scanner) {
         this.userdao = userdao;
         this.logDao = new ActivityLogDao();
+        this.appointmentDao = new AppointmentDao();
         this.scanner = scanner;
     }
 
@@ -33,8 +36,9 @@ public class AccountManageMenu {
             System.out.println("5. Update User Role & Status");
             System.out.println("6. Delete User Account");
             System.out.println("7. View System Audit Logs");
-            System.out.println("8. Logout");
-            System.out.print("Choose an option (1-8): ");
+            System.out.println("8. View All Previous Appointments");
+            System.out.println("9. Logout");
+            System.out.print("Choose an option (1-9): ");
 
             String choice = scanner.nextLine().trim();
             switch (choice) {
@@ -45,8 +49,10 @@ public class AccountManageMenu {
                 case "5" -> updateUserProcess(admin);
                 case "6" -> deleteUser(admin);
                 case "7" -> auditLogMenu();
-                case "8" -> loggedIn = false;
-                default -> System.out.println("Invalid option. Please choose 1-8.");
+                case "8" -> ClinicUserMenu.displayAppointments(
+                        appointmentDao.getAllAppointments(), "ALL PREVIOUS & CURRENT CLINIC APPOINTMENTS");
+                case "9" -> loggedIn = false;
+                default -> System.out.println("Invalid option. Please choose 1-9.");
             }
         }
         System.out.println("Admin logged out.");
@@ -133,7 +139,6 @@ public class AccountManageMenu {
         }
     }
 
-    // --- Admin Audit Log Interface & Menu with Clear Option ---
     private void auditLogMenu() {
         boolean viewing = true;
         while (viewing) {
@@ -143,7 +148,7 @@ public class AccountManageMenu {
             System.out.println("1. View All System Logs");
             System.out.println("2. Filter Logs by User ID");
             System.out.println("3. Clear All Audit Logs");
-            System.out.println("4. Back to Admin Dashboard");
+            System.out.println("4. LOG OUT");
             System.out.print("Choose an option (1-4): ");
 
             String choice = scanner.nextLine().trim();
@@ -252,7 +257,9 @@ public class AccountManageMenu {
     }
 
     private String shorten(String value, int maxLength) {
-        if (value == null) return "";
+        if (value == null) {
+            return "";
+        }
         return value.length() <= maxLength ? value : value.substring(0, maxLength - 3) + "...";
     }
 }
